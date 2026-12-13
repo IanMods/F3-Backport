@@ -1,6 +1,7 @@
 package club.iananderson.f3backport.event;
 
 import club.iananderson.f3backport.Constants;
+import club.iananderson.f3backport.client.gui.components.debug.NewDebugScreenOverlay;
 import club.iananderson.f3backport.client.keybinds.DebugKeyBinds;
 import club.iananderson.f3backport.client.overlays.ForgeNewDebugHudOverlay;
 import club.iananderson.f3backport.config.F3BackportClient;
@@ -9,6 +10,7 @@ import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -19,6 +21,16 @@ public class ClientEvents {
   @SubscribeEvent
   public static void onKeyInput(InputEvent.Key event) {
     DebugKeyBinds.optionsKeyInput();
+  }
+
+  @SubscribeEvent
+  public static void onScreenKeyReleased(ScreenEvent.KeyReleased.Post event) {
+    DebugKeyBinds.onScreenKeyReleased(event.getKeyCode(), event.getScanCode());
+  }
+
+  @SubscribeEvent
+  public static void onScreenRender(ScreenEvent.Render.Post event) {
+    NewDebugScreenOverlay.renderOutsideWorld(event.getGuiGraphics());
   }
 
   @SubscribeEvent

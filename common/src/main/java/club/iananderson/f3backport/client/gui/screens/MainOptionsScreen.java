@@ -140,6 +140,10 @@ public class MainOptionsScreen extends F3BackportScreen {
 
   }
 
+  public boolean isPreviewing() {
+    return this.preview;
+  }
+
   public void renderLeft(GuiGraphics graphics) {
     renderBacking(graphics, priorityOptionsRect, PRIORITY_SETTINGS);
     renderBacking(graphics, positionOptionsRect, POSITION_SETTINGS);
