@@ -148,7 +148,7 @@ sourceSets.configureEach {
 publishMods {
     displayName = "${mod_id}-forge-${minecraft_version}-${mod_version}"
     version = "${minecraft_version}-${mod_version}"
-    file = tasks.jar.archiveFile
+    file = tasks.named("reobfJar", Jar).flatMap { it.archiveFile }
     modLoaders.add("neoforge")
     modLoaders.add("forge")
 
