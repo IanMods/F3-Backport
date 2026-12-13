@@ -6,6 +6,7 @@ import club.iananderson.f3backport.client.gui.components.debug.entries.DebugGrou
 import club.iananderson.f3backport.client.gui.components.debug.entries.DebugGroups;
 import club.iananderson.f3backport.client.gui.components.debug.entries.DebugScreenEntries;
 import club.iananderson.f3backport.client.gui.components.debug.entries.DebugScreenEntry;
+import club.iananderson.f3backport.client.gui.screens.MainOptionsScreen;
 import club.iananderson.f3backport.client.keybinds.DebugKeyBinds;
 import club.iananderson.f3backport.config.F3BackportClient;
 import com.mojang.blaze3d.platform.Window;
@@ -34,6 +35,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class NewDebugScreenOverlay {
+  private static @Nullable NewDebugScreenOverlay menuOverlay;
   public final DebugScreenEntryList debugEntries;
   private final Font font;
   private final DebugColumn leftColumn;
@@ -73,6 +75,23 @@ public class NewDebugScreenOverlay {
 
   private static String formatKeybind(final KeyMapping keybind) {
     return "[" + keybind.getTranslatedKeyMessage().getString() + "]";
+  }
+
+  public static void renderOutsideWorld(GuiGraphics graphics) {
+    Minecraft minecraft = Minecraft.getInstance();
+    if (minecraft.level != null || !minecraft.options.renderDebug || !F3BackportClient.getEnableMod()
+        || minecraft.screen instanceof MainOptionsScreen options && options.isPreviewing()) {
+      return;
+    }
+
+    if (menuOverlay == null) {
+      menuOverlay = new NewDebugScreenOverlay(minecraft);
+    }
+    menuOverlay.debugEntries.setOverlayVisible(true);
+    graphics.pose().pushPose();
+    graphics.pose().translate(0, 0, 400);
+    menuOverlay.render(graphics);
+    graphics.pose().popPose();
   }
 
   public void clearChunkCache() {
@@ -129,7 +148,7 @@ public class NewDebugScreenOverlay {
         boolean renderFpsCharts = this.minecraft.options.renderFpsChart;
         boolean renderProfilerChart = this.minecraft.options.renderDebugCharts;
 
-        if (this.debugEntries.isOverlayVisible()) {
+        if (level != null && this.debugEntries.isOverlayVisible()) {
           boolean hasServer = this.minecraft.getSingleplayerServer() != null;
           KeyMapping keyDebugModifier = DebugKeyBinds.keyDebugOverlay;
           DebugGroup debugHelp = DebugGroups.HELP;

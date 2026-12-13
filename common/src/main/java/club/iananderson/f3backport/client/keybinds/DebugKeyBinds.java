@@ -1,9 +1,11 @@
 package club.iananderson.f3backport.client.keybinds;
 
 import club.iananderson.f3backport.client.gui.screens.MainOptionsScreen;
+import club.iananderson.f3backport.config.F3BackportClient;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.InputConstants.Type;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 
 public class DebugKeyBinds {
   public static KeyMapping keyDebugOverlay = new KeyMapping("key.f3backport.debug.overlay", Type.KEYSYM,
@@ -20,6 +22,15 @@ public class DebugKeyBinds {
                                                             InputConstants.KEY_DELETE, "key.category.f3backport.debug");
 
   public DebugKeyBinds() {
+  }
+
+  public static void onScreenKeyReleased(int key, int scanCode) {
+    Minecraft minecraft = Minecraft.getInstance();
+    if (minecraft.level == null && keyDebugOverlay.matches(key, scanCode) && F3BackportClient.getEnableMod()) {
+      minecraft.options.renderDebug = !minecraft.options.renderDebug;
+      minecraft.options.renderDebugCharts = false;
+      minecraft.options.renderFpsChart = false;
+    }
   }
 
   public static void optionsKeyInput() {
